@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VLC (Gamma) F-Droid Repo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+    code { background: #f0f0f0; padding: 0.1em 0.3em; border-radius: 3px; }
+    pre { background: #f0f0f0; padding: 1em; border-radius: 4px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+<h1>VLC (Gamma) &mdash; F-Droid repo</h1>
+
+<p>Personal fork of <a href="https://code.videolan.org/videolan/vlc-android">VLC for Android</a>
+that adds a gamma-adjustment dialog behind the main overflow menu (alongside
+&ldquo;Incognito mode&rdquo;), modeled UX-wise on the existing playback-speed
+dialog. The value is applied globally via libvlc's <code>adjust</code> video
+filter and persists across restarts.</p>
+
+<p>Source: <a href="https://github.com/d33mobile/vlc-android-gamma">github.com/d33mobile/vlc-android-gamma</a></p>
+
+<h2>Add this repo to F-Droid</h2>
+<ol>
+  <li>Install F-Droid client from <a href="https://f-droid.org/">f-droid.org</a> if you don't have it yet.</li>
+  <li>In F-Droid: Settings &rarr; Repositories &rarr; <strong>+</strong> button.</li>
+  <li>Paste the URL with fingerprint shown below (long-press to copy).</li>
+  <li>Update repos, then install &ldquo;VLC (Gamma)&rdquo;.</li>
+</ol>
+
+<h3>Repo URL with fingerprint</h3>
+<p>Use this combined URL in F-Droid &mdash; it includes the SHA-256 fingerprint
+of the repo signing key so the client can verify subsequent updates:</p>
+<pre id="repo-url">https://d33mobile.github.io/vlc-gamma-fdroid/repo?fingerprint=de812994ca3f9255626fd37c89dec7da9016a70ceaa22212c2608238d7283c52</pre>
+
+<p>Or use the bare URL (less secure: skips fingerprint verification on first add):</p>
+<pre>https://d33mobile.github.io/vlc-gamma-fdroid/repo</pre>
+
+<h2>Notes</h2>
+<ul>
+  <li>The fork's <code>applicationId</code> is <code>org.videolan.vlc.gamma</code>,
+      so it installs alongside upstream VLC rather than replacing it.</li>
+  <li>To adjust gamma: open the overflow menu (three dots, top-right) in the
+      main library view, tap &ldquo;Gamma&rdquo;, drag the slider. Closing the
+      dialog restarts libvlc with <code>--video-filter=adjust --gamma=&lt;value&gt;</code>
+      appended so the new value takes effect on the next playback.</li>
+  <li>Builds are provided for <code>arm64-v8a</code> and <code>armeabi-v7a</code>
+      only.</li>
+</ul>
+
+</body>
+</html>
